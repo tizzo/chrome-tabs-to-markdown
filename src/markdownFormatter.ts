@@ -1,19 +1,8 @@
-import { TabInfo, MarkdownOptions } from './types';
+import { TabInfo } from './types';
 
-export function formatTabsAsMarkdown(
-  tabs: TabInfo[],
-  options: MarkdownOptions = {}
-): string {
-  const { includeDate = false, title = 'Browser Tabs' } = options;
-
-  let header = `# ${title}`;
-  if (includeDate) {
-    const today = new Date().toISOString().split('T')[0];
-    header = `# ${title} - ${today}`;
-  }
-
+export function formatTabsAsMarkdown(tabs: TabInfo[]): string {
   if (tabs.length === 0) {
-    return `${header}\n\nNo tabs found`;
+    return 'No tabs found';
   }
 
   const tabList = tabs
@@ -23,7 +12,7 @@ export function formatTabsAsMarkdown(
     })
     .join('\n');
 
-  return `${header}\n\n${tabList}`;
+  return tabList;
 }
 
 function escapeMarkdown(text: string): string {

@@ -8,34 +8,18 @@ describe('formatTabsAsMarkdown', () => {
     { title: 'Stack Overflow', url: 'https://stackoverflow.com' },
   ];
 
-  it('should format tabs as markdown list with default title', () => {
+  it('should format tabs as markdown list without headers', () => {
     const result = formatTabsAsMarkdown(mockTabs);
 
-    expect(result).toContain('# Browser Tabs');
-    expect(result).toContain('- [Google](https://www.google.com)');
-    expect(result).toContain('- [GitHub](https://github.com)');
-    expect(result).toContain('- [Stack Overflow](https://stackoverflow.com)');
-  });
-
-  it('should include date when includeDate option is true', () => {
-    const result = formatTabsAsMarkdown(mockTabs, { includeDate: true });
-
-    expect(result).toMatch(/# Browser Tabs - \d{4}-\d{2}-\d{2}/);
-  });
-
-  it('should use custom title when provided', () => {
-    const customTitle = 'My Awesome Tabs';
-    const result = formatTabsAsMarkdown(mockTabs, { title: customTitle });
-
-    expect(result).toContain(`# ${customTitle}`);
-    expect(result).not.toContain('# Browser Tabs');
+    expect(result).toBe(
+      '- [Google](https://www.google.com)\n- [GitHub](https://github.com)\n- [Stack Overflow](https://stackoverflow.com)'
+    );
   });
 
   it('should handle empty tabs array', () => {
     const result = formatTabsAsMarkdown([]);
 
-    expect(result).toContain('# Browser Tabs');
-    expect(result).toContain('No tabs found');
+    expect(result).toBe('No tabs found');
   });
 
   it('should escape markdown characters in titles', () => {
@@ -46,11 +30,8 @@ describe('formatTabsAsMarkdown', () => {
 
     const result = formatTabsAsMarkdown(tabsWithSpecialChars);
 
-    expect(result).toContain(
-      '- [Title with \\[brackets\\]](https://example.com)'
-    );
-    expect(result).toContain(
-      '- [Title with \\*\\*bold\\*\\*](https://example.com)'
+    expect(result).toBe(
+      '- [Title with \\[brackets\\]](https://example.com)\n- [Title with \\*\\*bold\\*\\*](https://example.com)'
     );
   });
 
@@ -62,7 +43,18 @@ describe('formatTabsAsMarkdown', () => {
 
     const result = formatTabsAsMarkdown(tabsWithEmptyTitle);
 
-    expect(result).toContain('- [https://example.com](https://example.com)');
-    expect(result).toContain('- [Normal Title](https://github.com)');
+    expect(result).toBe(
+      '- [https://example.com](https://example.com)\n- [Normal Title](https://github.com)'
+    );
+  });
+
+  it('should handle single tab', () => {
+    const singleTab: TabInfo[] = [
+      { title: 'Single Tab', url: 'https://single.com' },
+    ];
+
+    const result = formatTabsAsMarkdown(singleTab);
+
+    expect(result).toBe('- [Single Tab](https://single.com)');
   });
 });
