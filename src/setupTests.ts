@@ -20,3 +20,8 @@ global.chrome = {
     },
   },
 } as any;
+
+// Reset Chrome runtime error state before each test
+beforeEach(() => {
+  delete (global.chrome.runtime as any).lastError;
+});
