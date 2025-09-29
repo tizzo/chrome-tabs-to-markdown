@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Chrome extension to export all tabs in current window as markdown",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp src/manifest.json dist/",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "tsc --noEmit",
