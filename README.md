@@ -51,12 +51,7 @@ When you have tabs open for Google, GitHub, and Stack Overflow, the extension ou
 ```
 
 ## Why This Extension?
-
-- **No Account Required**: Works completely offline
-- **Privacy Focused**: No data collection or external servers
-- **Lightweight**: Minimal permissions and resource usage
-- **Developer Friendly**: Perfect for documentation, notes, and sharing research
-- **Clean Output**: No extra formatting or metadata cluttering your markdown
+I created this for my own use because I often want to save the set of reference documents I've been consulting on a project into an [Obsidian](https://obsidian.md/) note. I minimize extensions from authors I don't know so I created this using so that I know I can trust it.
 
 ## Technical Details
 
