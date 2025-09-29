@@ -31,8 +31,8 @@ export async function handleExportTabs(): Promise<void> {
     // Extract tabs from current window
     const tabs = await extractTabsFromCurrentWindow();
 
-    // Format as markdown with date
-    const markdown = formatTabsAsMarkdown(tabs, { includeDate: true });
+    // Format as markdown
+    const markdown = formatTabsAsMarkdown(tabs);
 
     // Copy to clipboard
     await copyToClipboard(markdown);

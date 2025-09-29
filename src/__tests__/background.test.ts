@@ -84,9 +84,7 @@ describe('Background Script', () => {
       await handleExportTabs();
 
       expect(extractTabsFromCurrentWindow).toHaveBeenCalled();
-      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs, {
-        includeDate: true,
-      });
+      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs);
       expect(global.navigator.clipboard.writeText).toHaveBeenCalledWith(
         mockMarkdown
       );
@@ -171,9 +169,7 @@ describe('Background Script', () => {
       await callback({ menuItemId: 'export-tabs-markdown' });
 
       expect(extractTabsFromCurrentWindow).toHaveBeenCalled();
-      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs, {
-        includeDate: true,
-      });
+      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs);
     });
 
     it('should handle keyboard command for export', async () => {
@@ -193,9 +189,7 @@ describe('Background Script', () => {
       await callback('export-tabs');
 
       expect(extractTabsFromCurrentWindow).toHaveBeenCalled();
-      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs, {
-        includeDate: true,
-      });
+      expect(formatTabsAsMarkdown).toHaveBeenCalledWith(mockTabs);
     });
 
     it('should ignore unknown context menu items', async () => {
