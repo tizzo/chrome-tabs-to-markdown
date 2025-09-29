@@ -3,20 +3,21 @@
   "name": "Get Tab Links",
   "version": "1.0.0",
   "description": "Export all tabs in current window as markdown formatted list",
-  "permissions": ["tabs", "contextMenus"],
+  "permissions": ["tabs", "contextMenus", "offscreen"],
   "background": {
     "service_worker": "background.js"
   },
   "commands": {
     "export-tabs": {
       "suggested_key": {
-        "default": "Ctrl+Shift+Alt+C",
-        "mac": "Command+Option+Shift+C"
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
       },
       "description": "Export tabs as markdown"
     }
   },
   "action": {
-    "default_title": "Get Tab Links"
+    "default_title": "Get Tab Links",
+    "default_popup": "popup.html"
   }
 }
