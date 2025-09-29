@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Get Tab Links",
+  "version": "1.0.0",
+  "description": "Export all tabs in current window as markdown formatted list",
+  "permissions": ["tabs", "contextMenus"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "export-tabs": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Alt+C",
+        "mac": "Command+Option+Shift+C"
+      },
+      "description": "Export tabs as markdown"
+    }
+  },
+  "action": {
+    "default_title": "Get Tab Links"
+  }
+}
