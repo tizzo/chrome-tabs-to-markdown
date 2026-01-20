@@ -130,13 +130,13 @@ function formatForObsidian(tabs: TabInfo[]): string {
     hour12: true
   });
 
-  const tabList = tabs
-    .map(tab => {
-      return `\t- [${tab.title}](${tab.url})`;
-    })
+  const markdownList = formatTabsAsMarkdown(tabs);
+  const indentedList = markdownList
+    .split('\n')
+    .map(line => `\t${line}`)
     .join('\n');
 
-  return `\n- Tabs - ${timeString}\n${tabList}\n`;
+  return `\n- Tabs - ${timeString}\n${indentedList}\n`;
 }
 
 function getTodayDateString(): string {
