@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 400px;
+      padding: 16px;
+      font-family: Arial, sans-serif;
+    }
+
+    #output {
+      border: 1px solid #ccc;
+      padding: 12px;
+      margin: 12px 0;
+      background: #f9f9f9;
+      font-family: monospace;
+      font-size: 12px;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    button {
+      background: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+
+    button:hover {
+      background: #3367d6;
+    }
+
+    #status {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .button-group {
+      margin-bottom: 12px;
+    }
+
+    #obsidianBtn {
+      background: #7c3aed;
+    }
+
+    #obsidianBtn:hover {
+      background: #6d28d9;
+    }
+
+    #obsidianBtn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .settings {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .settings h4 {
+      margin: 0 0 8px 0;
+      font-size: 12px;
+      color: #666;
+      font-weight: normal;
+    }
+
+    .settings label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .settings input[type="text"] {
+      width: 100%;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 12px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <h3>Tab Links as Markdown</h3>
+  <div class="button-group">
+    <button id="export">Export Tabs</button>
+    <button id="copy">Copy to Clipboard</button>
+    <button id="obsidianBtn" disabled>Add to Obsidian</button>
+  </div>
+  <div id="output"></div>
+  <div id="status"></div>
+
+  <div class="settings">
+    <h4>Obsidian Settings</h4>
+    <label>
+      Vault Name:
+      <input type="text" id="vaultName" placeholder="MyVault">
+    </label>
+  </div>
+
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

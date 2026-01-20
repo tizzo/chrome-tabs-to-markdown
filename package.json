@@ -1,9 +1,12 @@
 {
   "name": "get-tab-links",
   "version": "1.0.0",
+  "type": "module",
   "description": "Chrome extension to export all tabs in current window as markdown",
   "scripts": {
-    "build": "tsc src/background-bundle.ts --outDir dist --target ES2022 --lib ES2022,DOM --skipLibCheck && cp src/manifest.json dist/ && mv dist/background-bundle.js dist/background.js",
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "clean": "rm -rf dist",
     "test": "jest",
     "test:watch": "jest --watch",
     "lint": "tsc --noEmit",
@@ -19,6 +22,6 @@
     "prettier": "^3.3.3",
     "ts-jest": "^29.1.2",
     "typescript": "^5.4.5",
-    "vite": "^7.3.1"
+    "vite": "^5.4.21"
   }
 }
