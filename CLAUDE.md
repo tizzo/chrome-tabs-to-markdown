@@ -99,6 +99,13 @@ The extension uses **Vite with @crxjs/vite-plugin** for automated building:
 4. **Commit after each working increment**: Use git to commit progress with descriptive messages
 5. **Never report completion without**: Tests passing + Build succeeding + Changes committed
 
+**Git Commit Requirements:**
+
+- NEVER include AI attribution in commit messages (no "Generated with Claude Code", no "Co-Authored-By: Claude")
+- Write commit messages as if the human developer wrote them directly
+- Keep commits clean and professional without mentioning AI assistance
+- Use conventional commit format when appropriate (feat:, fix:, refactor:, docs:, etc.)
+
 **Incremental Development Example:**
 - Add a new feature? → Write code → Test → Build → Commit → Then move to next feature
 - Refactor? → Small change → Test → Build → Commit → Next small change
