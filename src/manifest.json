@@ -3,7 +3,7 @@
   "name": "Get Tab Links",
   "version": "1.0.0",
   "description": "Export all tabs in current window as markdown formatted list",
-  "permissions": ["tabs", "contextMenus", "offscreen"],
+  "permissions": ["tabs", "contextMenus", "offscreen", "storage"],
   "background": {
     "service_worker": "background.js"
   },

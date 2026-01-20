@@ -69,3 +69,19 @@ Key files in dist/:
 - No comments in code unless explicitly requested
 - Clear, descriptive function and variable names
 - Minimal but effective error handling and logging
+
+## Development Workflow Requirements
+
+**CRITICAL: Before reporting any task as complete, you MUST:**
+
+1. **Run all tests**: Execute `npm test` and ensure all tests pass
+2. **Build the project**: Execute `npm run build` and ensure the build succeeds without errors
+3. **Verify both steps**: Only after both tests and build succeed can you report completion
+
+**TypeScript Configuration Requirements:**
+
+- TypeScript MUST be configured with maximally strict settings at all times
+- The tsconfig.json already includes all recommended strict flags
+- Never relax TypeScript strictness settings
+- Use `skipLibCheck: true` to avoid external dependency type errors
+- All source code must pass strict type checking

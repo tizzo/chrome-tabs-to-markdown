@@ -7,12 +7,21 @@ export function formatTabsAsMarkdown(tabs: TabInfo[]): string {
 
   const tabList = tabs
     .map(tab => {
-      const escapedTitle = escapeMarkdown(tab.title || tab.url);
+      const cleanedTitle = cleanNotionTitle(tab.title || tab.url, tab.url);
+      const escapedTitle = escapeMarkdown(cleanedTitle);
       return `- [${escapedTitle}](${tab.url})`;
     })
     .join('\n');
 
   return tabList;
+}
+
+function cleanNotionTitle(title: string, url: string): string {
+  if (!url.includes('www.notion.so')) {
+    return title;
+  }
+
+  return title.replace(/^\(\d+\+?\)\s+/, '');
 }
 
 function escapeMarkdown(text: string): string {
